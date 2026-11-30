@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Dokuday</title>
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--muted:#5f6368;--line:#e2e4e8;--accent:#2457c5;--warn-bg:#fff4d6;--warn-fg:#6b4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#ececf0;--muted:#a0a4ab;--line:#2d3138;--accent:#8ab4ff;--warn-bg:#3a2f10;--warn-fg:#ffd979}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:.2em 0 .4em}
+h2{font-size:1.2rem;margin:2em 0 .5em;padding-top:.5em;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem}
+.draft{background:var(--warn-bg);color:var(--warn-fg);padding:10px 14px;border-radius:8px;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.1)}
+nav{font-size:.9rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Home</a> · <a href="ko.html">한국어</a> · English</nav>
+
+<h1>Dokuday Privacy Policy</h1>
+<p class="meta">Effective date: 2026-11-29 · Controller: Studio Ramga · Contact: <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
+
+<p>Studio Ramga ("we", "us") provides the sudoku app Dokuday (the "App"). This policy explains what information the App processes, why, who receives it, and what choices you have.</p>
+
+<h2>1. Summary</h2>
+<ul>
+<li>The App has <strong>no sign-up or login and does not collect your name, email, phone number, contacts, GPS location, photos, microphone data or any free text you type</strong>.</li>
+<li>The App uses a randomly generated <strong>anonymous ID</strong>. It is not linked to your name or email.</li>
+<li>Puzzle statistics (such as solve time) are collected as <strong>aggregate counts that cannot identify you</strong>.</li>
+<li><strong>The advertising ID is used for advertising (Google AdMob) only, not for analytics (Firebase Analytics).</strong> In the EEA, UK and Switzerland, usage analytics are collected only if you consent. See section 6 for consent and opt-out.</li>
+<li>The App is not directed to children.</li>
+</ul>
+
+<h2>2. What we process and why</h2>
+<table>
+<thead><tr><th>Information</th><th>Details</th><th>Purpose</th><th>Recipient</th></tr></thead>
+<tbody>
+<tr><td>Anonymous user ID</td><td>A random ID created by Firebase Anonymous Authentication on first launch. Not linked to your name or email</td><td>To authorize access to the statistics server (Firestore), prevent duplicate counting and abuse</td><td>Google (Firebase Authentication)</td></tr>
+<tr><td>Puzzle statistics</td><td>Puzzle ID, difficulty, solve-time bucket, whether it was solved, whether a continue was used. The server stores per-puzzle totals (for example "completed +1"), not a per-person history</td><td>To show your percentile, median time and solve rate on the result screen, and to improve puzzle difficulty</td><td>Google (Cloud Firestore)</td></tr>
+<tr><td>App usage analytics</td><td>Events such as puzzle start, complete, fail, abandon, mistakes, hint use, continues, whether an ad was shown, purchases, with puzzle ID, difficulty, elapsed time and premium status. Collected automatically: app instance ID, app version, device model, OS version, language, approximate country/region (from IP), session data</td><td>To improve quality and difficulty, and to find errors and drop-off points</td><td>Google (Firebase Analytics)</td></tr>
+<tr><td>Advertising data (free users)</td><td>Advertising ID (IDFA on iOS, Android advertising ID), IP address, device information, ad interactions such as impressions and clicks, approximate location (from IP), diagnostics</td><td>To show ads, measure ad performance, prevent fraud and, where you consent, personalize ads</td><td>Google (AdMob / Google Mobile Ads)</td></tr>
+<tr><td>Purchase information</td><td>Whether Premium is purchased and the store receipt. We never receive your payment method, card number or name; Apple or Google handles payment</td><td>To verify and restore purchases and remove ads</td><td>Apple App Store / Google Play (via Unity IAP)</td></tr>
+<tr><td>App configuration</td><td>The App downloads settings such as ad frequency and hint counts from our server, using the Firebase installation ID</td><td>To adjust app behavior</td><td>Google (Firebase Remote Config)</td></tr>
+<tr><td>Stored only on your device</td><td>Game in progress, records, settings, cached purchase state, ad-frequency history</td><td>To resume games and keep settings</td><td>Your device (not sent to us)</td></tr>
+</tbody>
+</table>
+<p>On devices with a Premium purchase the ad SDK is not initialized, so no advertising data is processed. Puzzle statistics continue, and usage analytics follow the rules in section 6.</p>
+
+<h2>3. Sharing and international transfers</h2>
+<p>We do not sell your information. We use the following providers to operate the App, and they process information on our behalf or under their own terms.</p>
+<ul>
+<li><strong>Google (Firebase, AdMob).</strong> Data may be transferred to and processed in the United States and other countries where Google operates. See <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a> and <a href="https://policies.google.com/technologies/ads">How Google uses data in advertising</a>.</li>
+<li><strong>Apple and Google (app stores).</strong> Process payments and purchases under their own policies, such as the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+</ul>
+<p>Transfers use HTTPS. For users in the EEA, UK and Switzerland, transfers rely on the providers' safeguards such as standard contractual clauses or adequacy decisions. We disclose information to others only where the law requires it.</p>
+
+<h2>4. Retention</h2>
+<ul>
+<li>On-device data is deleted when you uninstall the App.</li>
+<li>Anonymous user ID: kept on our server until you ask us to delete it. Uninstalling the App may leave the anonymous ID on the server; it is not linked to your name or email.</li>
+<li>Firebase Analytics user-level data: kept for 2 months (the Firebase default) and then deleted. Aggregated reporting data that cannot identify you may be kept longer.</li>
+<li>Puzzle statistics: aggregate counts that cannot identify you are kept to improve the service.</li>
+<li>Advertising data: retained by Google under its own policies.</li>
+<li>We keep data longer only where the law requires it.</li>
+</ul>
+
+<h2>5. Your rights</h2>
+<p>You can ask us to access, correct, delete or stop processing information about you. Because the App does not receive your name or email, we may need the anonymous user ID or advertising ID to find your data. Email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a>. We reply within 10 business days, and in any case within one month.</p>
+<p>The simplest way to remove data is to uninstall the App. You can reset or delete your advertising ID as described in section 6.</p>
+<p>If you are in the EEA, UK or Switzerland, you have the rights of access, rectification, erasure, restriction, portability and objection, and the right to complain to your data protection authority. Our legal bases are: in the EEA, UK and Switzerland, <strong>consent</strong> for usage analytics (Firebase Analytics), for storing and accessing information on your device for advertising, and for personalized ads; <strong>legitimate interests</strong> for puzzle statistics (aggregate counts that cannot identify you), running the App and preventing abuse; and contract for processing purchases. If you live in California or another US state with a privacy law, you have the right to know, delete, and opt out of sale or sharing. We do not sell personal information for money.</p>
+
+<h2>6. Consent and opt-out (ads and analytics)</h2>
+<ul>
+<li><strong>EEA/UK/Switzerland (UMP consent form).</strong> On first launch, Google's User Messaging Platform asks for your consent for advertising and for storing and accessing information on your device. Where the consent form applies, you can change your choice any time with the "Privacy settings" button in Settings. If you decline, you may only see non-personalized ads.</li>
+<li><strong>iOS (App Tracking Transparency).</strong> Before tracking across other companies' apps and websites, the App asks for your permission. You can choose "Ask App Not to Track" or change it in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>. The App works the same, and ads are not personalized.</li>
+<li><strong>Android advertising ID.</strong> In <em>Settings &gt; Google &gt; Ads</em> you can delete your advertising ID or opt out of ad personalization.</li>
+<li><strong>iOS ad personalization.</strong> In <em>Settings &gt; Privacy &amp; Security &gt; Apple Advertising</em> you can turn off personalized ads.</li>
+<li><strong>Remove ads.</strong> Buying Premium removes ads, and the ad SDK is not started.</li>
+<li><strong>Analytics (Firebase Analytics).</strong> In the EEA, UK and Switzerland, usage analytics are collected only if you consent to "storing and accessing information on your device" in the form above. If you withdraw consent with the "Privacy settings" button in Settings, the App stops sending analytics from then on, and analytics data already collected expires after 2 months. On devices that skip the consent form because Premium is purchased, the App follows your earlier choice, and if there is no earlier choice it collects no analytics. Before your choice is known, no analytics data is sent. Elsewhere, the App has no in-app switch for analytics. To stop collection, uninstall the App; analytics data already collected expires after 2 months. You can also email ramgadevv@gmail.com with a request and, if you can, your anonymous user ID or advertising ID, and we will delete the data we can identify.</li>
+</ul>
+
+<h2>7. Security</h2>
+<p>Traffic between the App and our servers is encrypted with HTTPS (TLS). Firestore security rules restrict statistics writes to allowed ranges. We do not collect direct identifiers such as names or emails, which limits the impact of any incident.</p>
+
+<h2>8. Children</h2>
+<p>The App is not directed to children under 13 (or under 14 in Korea, or under 16 where local law sets that age), and we do not knowingly collect their information. If you believe a child's information was processed, email ramgadevv@gmail.com and we will delete it. The App's store target audience is set to 18 and over, and ad requests are not treated as child-directed.</p>
+
+<h2>9. Contact</h2>
+<p>Garam Kim, Studio Ramga · <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
+
+<h2>10. Changes</h2>
+<p>If we change this policy we will post the new version here with a new effective date. For material changes in what we collect or why, we will also tell you in advance, for example in an app update note.</p>
+
+<p class="meta">Effective 2026-11-29 · <a href="ko.html">한국어 버전</a></p>
+</main>
+</body>
+</html>
