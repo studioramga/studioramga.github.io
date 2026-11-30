@@ -13,6 +13,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,B
 main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
 h1{font-size:1.6rem;margin:.2em 0 .4em}
 h2{font-size:1.2rem;margin:2em 0 .5em;padding-top:.5em;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:1.4em 0 .3em}
 a{color:var(--accent)}
 .meta{color:var(--muted);font-size:.9rem}
 .draft{background:var(--warn-bg);color:var(--warn-fg);padding:10px 14px;border-radius:8px;font-size:.9rem}
@@ -27,9 +28,10 @@ nav{font-size:.9rem;margin-bottom:12px}
 <nav><a href="../../">Home</a> · <a href="ko.html">한국어</a> · English</nav>
 
 <h1>Dokuday Privacy Policy</h1>
-<p class="meta">Effective date: 2026-11-29 · Controller: Studio Ramga · Contact: <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
+<p class="meta">Effective date: 2026-12-01 · Controller: Studio Ramga · Contact: <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
 
 <p>Studio Ramga ("we", "us") provides the sudoku app Dokuday (the "App"). This policy explains what information the App processes, why, who receives it, and what choices you have.</p>
+<p>This policy covers both the App downloaded from the App Store and Google Play (the "store version") and the mini-app that runs inside the Toss app (the "Toss version"). Sections 1 to 8 describe the store version. Where the Toss version differs, see <a href="#toss">section 11</a>. Sections 9 and 10 apply to both.</p>
 
 <h2>1. Summary</h2>
 <ul>
@@ -38,9 +40,11 @@ nav{font-size:.9rem;margin-bottom:12px}
 <li>Puzzle statistics (such as solve time) are collected as <strong>aggregate counts that cannot identify you</strong>.</li>
 <li><strong>The advertising ID is used for advertising (Google AdMob) only, not for analytics (Firebase Analytics).</strong> In the EEA, UK and Switzerland, usage analytics are collected only if you consent. See section 6 for consent and opt-out.</li>
 <li>The App is not directed to children.</li>
+<li><strong>Toss version:</strong> no Firebase, no Google AdMob ads of our own and no in-app purchases. It uses the user key issued by Toss, Toss event logs and Toss in-app ads. See <a href="#toss">section 11</a>.</li>
 </ul>
 
 <h2>2. What we process and why</h2>
+<p>Toss version: see <a href="#toss-data">11.2</a> for what the Toss version processes.</p>
 <table>
 <thead><tr><th>Information</th><th>Details</th><th>Purpose</th><th>Recipient</th></tr></thead>
 <tbody>
@@ -62,6 +66,7 @@ nav{font-size:.9rem;margin-bottom:12px}
 <li><strong>Apple and Google (app stores).</strong> Process payments and purchases under their own policies, such as the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
 </ul>
 <p>Transfers use HTTPS. For users in the EEA, UK and Switzerland, transfers rely on the providers' safeguards such as standard contractual clauses or adequacy decisions. We disclose information to others only where the law requires it.</p>
+<p>Toss version: see <a href="#toss-sharing">11.3</a> for sharing and transfers in the Toss version.</p>
 
 <h2>4. Retention</h2>
 <ul>
@@ -72,13 +77,16 @@ nav{font-size:.9rem;margin-bottom:12px}
 <li>Advertising data: retained by Google under its own policies.</li>
 <li>We keep data longer only where the law requires it.</li>
 </ul>
+<p>Toss version: see <a href="#toss-retention">11.4</a> for retention in the Toss version.</p>
 
 <h2>5. Your rights</h2>
 <p>You can ask us to access, correct, delete or stop processing information about you. Because the App does not receive your name or email, we may need the anonymous user ID or advertising ID to find your data. Email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a>. We reply within 10 business days, and in any case within one month.</p>
 <p>The simplest way to remove data is to uninstall the App. You can reset or delete your advertising ID as described in section 6.</p>
+<p>Toss version: see <a href="#toss-rights">11.5</a> for how Toss version users can make requests.</p>
 <p>If you are in the EEA, UK or Switzerland, you have the rights of access, rectification, erasure, restriction, portability and objection, and the right to complain to your data protection authority. Our legal bases are: in the EEA, UK and Switzerland, <strong>consent</strong> for usage analytics (Firebase Analytics), for storing and accessing information on your device for advertising, and for personalized ads; <strong>legitimate interests</strong> for puzzle statistics (aggregate counts that cannot identify you), running the App and preventing abuse; and contract for processing purchases. If you live in California or another US state with a privacy law, you have the right to know, delete, and opt out of sale or sharing. We do not sell personal information for money.</p>
 
 <h2>6. Consent and opt-out (ads and analytics)</h2>
+<p>The UMP consent form, App Tracking Transparency request, Premium and Firebase Analytics described in this section apply to the store version. The Toss version follows <a href="#toss-rights">11.5</a>.</p>
 <ul>
 <li><strong>EEA/UK/Switzerland (UMP consent form).</strong> On first launch, Google's User Messaging Platform asks for your consent for advertising and for storing and accessing information on your device. Where the consent form applies, you can change your choice any time with the "Privacy settings" button in Settings. If you decline, you may only see non-personalized ads.</li>
 <li><strong>iOS (App Tracking Transparency).</strong> Before tracking across other companies' apps and websites, the App asks for your permission. You can choose "Ask App Not to Track" or change it in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>. The App works the same, and ads are not personalized.</li>
@@ -93,14 +101,66 @@ nav{font-size:.9rem;margin-bottom:12px}
 
 <h2>8. Children</h2>
 <p>The App is not directed to children under 13 (or under 14 in Korea, or under 16 where local law sets that age), and we do not knowingly collect their information. If you believe a child's information was processed, email ramgadevv@gmail.com and we will delete it. The App's store target audience is set to 18 and over, and ad requests are not treated as child-directed.</p>
+<p>Toss version: Apps in Toss mini-apps are available only to Toss users aged 19 and over.</p>
 
 <h2>9. Contact</h2>
 <p>Garam Kim, Studio Ramga · <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
 
 <h2>10. Changes</h2>
 <p>If we change this policy we will post the new version here with a new effective date. For material changes in what we collect or why, we will also tell you in advance, for example in an app update note.</p>
+<p>Previous version: <a href="en-20261129.html">effective 2026-11-29</a></p>
 
-<p class="meta">Effective 2026-11-29 · <a href="ko.html">한국어 버전</a></p>
+<h2 id="toss">11. Toss mini-app version (Apps in Toss)</h2>
+<p>The App also runs as a mini-app inside the Toss app, under the name 일일스도쿠 (the "Toss version"), on the Apps in Toss platform operated by Viva Republica Inc. ("Toss"). For the Toss version, this section takes precedence over sections 2 to 8. Anything this section does not cover follows sections 1 to 10.</p>
+
+<h3>11.1 What the Toss version does not use</h3>
+<ul>
+<li>Firebase (Anonymous Authentication, Cloud Firestore puzzle statistics, Firebase Analytics, Remote Config). The anonymous user ID, puzzle statistics, app usage analytics and app configuration rows in section 2 do not apply, and the result screen shows only your own record.</li>
+<li>Our Google AdMob account and ad SDK. The App does not show its own ad consent form (UMP) or tracking request (ATT), and the only ads are the Toss ads in 11.2.</li>
+<li>In-app purchases (Premium). The purchase row in section 2 does not apply.</li>
+<li>Toss Login. We do not receive your name, phone number, date of birth or other Toss account information.</li>
+</ul>
+
+<h3 id="toss-data">11.2 What we process and why</h3>
+<table>
+<thead><tr><th>Information</th><th>Details</th><th>Purpose</th><th>Recipient</th></tr></thead>
+<tbody>
+<tr><td>Toss user key</td><td>A random string that Toss issues separately for each mini-app. It contains no name, phone number or Toss account information. Toss issues the same value to the same user even after reinstalling or changing devices, and a new one if you leave Toss and sign up again. We keep it only in the Toss storage on your device and do not send it to our servers</td><td>To keep your records linked to you and to tell event logs apart</td><td>Toss (issues it and adds it to event logs automatically)</td></tr>
+<tr><td>Event logs</td><td>Events such as puzzle start, complete, fail, abandon, mistakes, hint use, continues, ad views, daily puzzle start and complete, and the first-run choice, with game values (puzzle ID, difficulty, elapsed time, progress, counts of mistakes, hints and continues, the solving technique used, whether it was a new best, the daily puzzle date, and mode and setting values). We send nothing that identifies you, such as a name or contact details. Toss adds the user key to these logs automatically and also records screen views</td><td>To improve quality and difficulty, and to find errors and drop-off points</td><td>Toss (Apps in Toss analytics); we view them in the Toss console</td></tr>
+<tr><td>Usage statistics from Toss</td><td>Aggregate statistics such as visitor counts, OS and Toss app version, gender and age-group distribution, traffic sources and return rates. Toss computes them from its own data and shows us only totals</td><td>To monitor the service</td><td>Toss</td></tr>
+<tr><td>Leaderboard score</td><td>The number of puzzles you have finished (a single number). The name and profile shown on the leaderboard come from your Toss game profile, and other Toss users may see them with your rank</td><td>To show the Toss game leaderboard</td><td>Toss (game leaderboard)</td></tr>
+<tr><td>Advertising data</td><td>When you choose to watch an ad for a hint or a continue, the Toss app requests the ad. Your device's advertising identifier, IP address, device information and ad impressions, views and clicks are processed by Toss and the ad network Toss works with (Google AdMob). We receive only whether the ad finished (to give the reward) and aggregate performance</td><td>To show ads, give rewards, measure ad performance and prevent fraud</td><td>Toss (Toss in-app ads); Google (through Toss)</td></tr>
+<tr><td>Sharing (only when you tap it)</td><td>When you tap Share on the result screen, Toss creates a share link, and a message with the puzzle name and your time goes to the people you choose</td><td>To share your result</td><td>Toss</td></tr>
+<tr><td>Stored only on your device</td><td>Game in progress, records, settings, completed daily puzzles, the number of puzzles finished and the Toss user key, saved in the Toss app's storage on your device</td><td>To resume games and keep settings and records</td><td>Your device (not sent to us)</td></tr>
+</tbody>
+</table>
+
+<h3 id="toss-sharing">11.3 Sharing and international transfers</h3>
+<p>We do not sell information about Toss version users. The Toss version runs on the following providers' services, and they process information:</p>
+<ul>
+<li><strong>Viva Republica Inc. (Toss), Republic of Korea.</strong> The Apps in Toss platform: user key, event logs and analytics, storage, game leaderboard, in-app ads and sharing. The information in 11.2 passes through the Toss app while you use the App and is kept under the <a href="https://toss.im/privacy-policy">Toss Privacy Policy</a> (in Korean).</li>
+<li><strong>Google LLC, United States and other countries where Google operates.</strong> The ad network connected to Toss in-app ads (AdMob). Your advertising identifier, IP address, device information and ad interactions are sent over HTTPS when the Toss app requests an ad. See <a href="https://policies.google.com/technologies/ads">How Google uses data in advertising</a>.</li>
+</ul>
+
+<h3 id="toss-retention">11.4 Retention and deletion</h3>
+<ul>
+<li>On-device data is deleted when you uninstall the Toss app. Closing the mini-app does not delete it.</li>
+<li>Event logs, usage statistics and leaderboard records are kept by Toss under its own policy.</li>
+<li>We do not store information about Toss version users on our own servers. If we stop running the Toss version, we promptly destroy identifiers we received from Toss, such as the user key.</li>
+</ul>
+
+<h3 id="toss-rights">11.5 Your rights and choices</h3>
+<ul>
+<li><strong>Access, correction, deletion and restriction.</strong> Email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a>. The Toss version does not receive your name or contact details, so for information that Toss holds we pass your request on to Toss. You can also contact Toss customer support directly. We reply within 10 business days, and in any case within one month.</li>
+<li><strong>Ads.</strong> In the Toss version an ad plays only when you choose to watch one for a hint or a continue. If you don't, you can keep playing without ads.</li>
+<li><strong>Personalized ads.</strong> On iOS, turn off tracking for the Toss app in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>. On Android, delete your advertising ID or opt out of ad personalization in <em>Settings &gt; Google &gt; Ads</em>.</li>
+<li><strong>Deleting data on your device.</strong> Uninstalling the Toss app deletes the game records stored on your device.</li>
+</ul>
+
+<h3>11.6 Age</h3>
+<p>Apps in Toss mini-apps are available only to Toss users aged 19 and over.</p>
+
+<p class="meta">Effective 2026-12-01 · <a href="ko.html">한국어 버전</a></p>
 </main>
 </body>
 </html>
