@@ -1,0 +1,109 @@
+@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+
+:root {
+  --paper: #f5f6f8;
+  --ink: #1b1f27;
+  --muted: #5b6270;
+  --line: #d5d9e1;
+  --cobalt: #2747e8;
+  --tint: #e4e9ff;
+  --measure: 44rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "SUIT Variable", "SUIT", "Apple SD Gothic Neo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a { color: var(--cobalt); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+
+/* header */
+.site-head { padding: 1.5rem 0; }
+.site-head .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.site-head .home { color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -0.01em; }
+.site-head nav { display: flex; gap: 1.25rem; font-size: 0.9375rem; }
+.site-head nav a { color: var(--muted); text-decoration: none; }
+.site-head nav a:hover, .site-head nav a[aria-current] { color: var(--ink); }
+
+/* hero: the wordmark is the one bold element */
+.hero { padding: 4.5rem 0 3.5rem; }
+.wordmark {
+  margin: 0;
+  font-size: clamp(3.25rem, 13vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.wordmark span { display: block; color: var(--cobalt); }
+.lede { margin: 2rem 0 0; max-width: 30rem; font-size: 1.25rem; line-height: 1.6; color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark span { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both 120ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
+}
+
+/* sections */
+section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 1.25rem; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.01em; }
+p { margin: 0 0 1rem; }
+
+/* apps as rows */
+.apps { list-style: none; margin: 0; padding: 0; }
+.app { display: grid; grid-template-columns: 4rem 1fr; gap: 1.25rem; padding: 1.25rem 0; }
+.app + .app { border-top: 1px dashed var(--line); }
+.app img, .app .placeholder { width: 4rem; height: 4rem; border-radius: 22%; display: block; }
+.app .placeholder {
+  background: var(--tint); color: var(--cobalt);
+  display: grid; place-items: center; font-weight: 900; font-size: 1.5rem;
+}
+.app h3 { margin: 0; font-size: 1.125rem; font-weight: 800; }
+.app p { margin: 0.25rem 0 0.5rem; color: var(--muted); }
+.app .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
+.status { color: var(--muted); font-size: 0.9375rem; }
+
+/* registration slip */
+.slip {
+  margin: 0;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+.slip div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.875rem 1.25rem; }
+.slip div + div { border-top: 1px solid var(--line); }
+.slip dt { color: var(--muted); font-size: 0.9375rem; }
+.slip dd { margin: 0; font-weight: 600; }
+.slip .en { display: block; font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
+
+@media (max-width: 34rem) {
+  .slip div { grid-template-columns: 1fr; gap: 0.125rem; }
+}
+
+/* policy pages */
+.doc { padding: 2.5rem 0 1rem; }
+.doc h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; }
+.doc .updated { color: var(--muted); margin-bottom: 2.5rem; }
+.doc h2 { margin-top: 2.5rem; }
+.doc h3 { margin: 1.75rem 0 0.5rem; font-size: 1.0625rem; font-weight: 800; }
+.doc ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+.doc li { margin: 0.25rem 0; }
+.doc table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.9375rem; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 0.625rem 0.5rem; border-bottom: 1px solid var(--line); }
+.doc th { color: var(--muted); font-weight: 600; }
+.lang-switch { display: flex; gap: 1rem; margin-bottom: 1rem; }
+
+/* footer */
+.site-foot { margin-top: 3rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; line-height: 1.8; }
+.site-foot p { margin: 0; }
