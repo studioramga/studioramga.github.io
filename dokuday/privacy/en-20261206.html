@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Dokuday</title>
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--muted:#5f6368;--line:#e2e4e8;--accent:#2457c5;--warn-bg:#fff4d6;--warn-fg:#6b4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#ececf0;--muted:#a0a4ab;--line:#2d3138;--accent:#8ab4ff;--warn-bg:#3a2f10;--warn-fg:#ffd979}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:.2em 0 .4em}
+h2{font-size:1.2rem;margin:2em 0 .5em;padding-top:.5em;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:1.4em 0 .3em}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem}
+.draft{background:var(--warn-bg);color:var(--warn-fg);padding:10px 14px;border-radius:8px;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.1)}
+nav{font-size:.9rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Home</a> · <a href="ko.html">한국어</a> · English</nav>
+
+<h1>Dokuday Privacy Policy</h1>
+<p class="meta">Effective date: 2026-12-06 · Controller: Studio Ramga · Contact: <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
+
+<p>Studio Ramga ("we", "us") provides the sudoku app Dokuday (the "App"). This policy explains what information the App processes, why, who receives it, and what choices you have.</p>
+<p>This policy covers both the App downloaded from the App Store and Google Play (the "store version") and the mini-app that runs inside the Toss app (the "Toss version"). Sections 1 to 8 describe the store version. Where the Toss version differs, see <a href="#toss">section 11</a>. Sections 9 and 10 apply to both.</p>
+
+<h2>1. Summary</h2>
+<ul>
+<li>The App has <strong>no sign-up or login and does not collect your name, email, phone number, contacts, GPS location, photos or microphone data</strong>. The only text you can type is an optional <strong>nickname for the rankings</strong>.</li>
+<li>The App uses a randomly generated <strong>anonymous ID</strong>. It is not linked to your name or email.</li>
+<li>Puzzle statistics (such as solve time) are collected as <strong>aggregate counts that cannot identify you</strong>.</li>
+<li><strong>Rankings (store version 1.0.2 and later).</strong> When you finish a puzzle, the App calculates your score and stores your weekly score and your daily puzzle result (time, number of hints and mistakes, and so on) on our server with your anonymous ID. Your nickname (or a default name such as "Player 1234") and your scores and results are <strong>shown to other players in the rankings</strong>. They are not used for ads or tracking, and you can delete them in Settings. See <a href="#ranking">2.1</a>.</li>
+<li><strong>The advertising ID is used for advertising (Google AdMob) only, not for analytics (Firebase Analytics).</strong> In the EEA, UK and Switzerland, usage analytics are collected only if you consent. See section 6 for consent and opt-out.</li>
+<li>The App is not directed to children.</li>
+<li><strong>Toss version:</strong> no Firebase, no Google AdMob ads of our own, no in-app purchases and no rankings. It uses the user key issued by Toss, Toss event logs and Toss in-app ads. See <a href="#toss">section 11</a>.</li>
+</ul>
+
+<h2>2. What we process and why</h2>
+<p>Toss version: see <a href="#toss-data">11.2</a> for what the Toss version processes.</p>
+<table>
+<thead><tr><th>Information</th><th>Details</th><th>Purpose</th><th>Recipient</th></tr></thead>
+<tbody>
+<tr><td>Anonymous user ID</td><td>A random ID created by Firebase Anonymous Authentication on first launch. Not linked to your name or email</td><td>To authorize access to the statistics server (Firestore), prevent duplicate counting and abuse, and keep each player's ranking records and nickname apart (<a href="#ranking">2.1</a>)</td><td>Google (Firebase Authentication)</td></tr>
+<tr><td>Puzzle statistics</td><td>Puzzle ID, difficulty, solve-time bucket, whether it was solved, whether a continue was used. The server stores per-puzzle totals (for example "completed +1"), not a per-person history</td><td>To show your percentile, median time and solve rate on the result screen, and to improve puzzle difficulty</td><td>Google (Cloud Firestore)</td></tr>
+<tr><td>Ranking records and nickname</td><td>Weekly score, daily puzzle result, nickname and 4-digit tag, and reports. Stored with your anonymous user ID; ranking entries are visible to other players. Details in <a href="#ranking">2.1</a></td><td>To show this week's ranking and today's puzzle ranking, and to handle inappropriate nicknames</td><td>Google (Cloud Firestore)</td></tr>
+<tr><td>App usage analytics</td><td>Events such as puzzle start, complete, fail, abandon, mistakes, hint use, continues, whether an ad was shown, purchases, with puzzle ID, difficulty, elapsed time and premium status. Collected automatically: app instance ID, app version, device model, OS version, language, approximate country/region (from IP), session data</td><td>To improve quality and difficulty, and to find errors and drop-off points</td><td>Google (Firebase Analytics)</td></tr>
+<tr><td>Advertising data (free users)</td><td>Advertising ID (IDFA on iOS, Android advertising ID), IP address, device information, ad interactions such as impressions and clicks, approximate location (from IP), diagnostics</td><td>To show ads, measure ad performance, prevent fraud and, where you consent, personalize ads</td><td>Google (AdMob / Google Mobile Ads)</td></tr>
+<tr><td>Purchase information</td><td>Whether Premium is purchased and the store receipt. We never receive your payment method, card number or name; Apple or Google handles payment</td><td>To verify and restore purchases and remove ads</td><td>Apple App Store / Google Play (via Unity IAP)</td></tr>
+<tr><td>App configuration</td><td>The App downloads settings such as ad frequency and hint counts from our server, using the Firebase installation ID</td><td>To adjust app behavior</td><td>Google (Firebase Remote Config)</td></tr>
+<tr><td>Stored only on your device</td><td>Game in progress, records, settings, cached purchase state, ad-frequency history, this week's per-game ranking details (difficulty, time, numbers of hints, mistakes and continues, whether mistake checking was off), the list of players you have hidden</td><td>To resume games and keep settings, to recalculate this week's score if the scoring values change, and to keep hidden players hidden</td><td>Your device (not sent to us)</td></tr>
+</tbody>
+</table>
+<p>On devices with a Premium purchase the ad SDK is not initialized, so no advertising data is processed. Puzzle statistics continue, and usage analytics follow the rules in section 6.</p>
+
+<h3 id="ranking">2.1 Rankings and nicknames (store version 1.0.2 and later)</h3>
+<p>The Rankings tab shows this week's ranking and today's puzzle ranking. Your copy of the App calculates the score, using scoring values (such as points per difficulty) that it reads from our server. To build the rankings, we store the information below in Google Cloud Firestore, linked to your anonymous user ID. Per-game details stay on your device and are not sent to our server. We do not put your IP address, device information or advertising ID in ranking records, and we do not use ranking information for ads, personalized ads or tracking. The Toss version does not have this feature.</p>
+<table>
+<thead><tr><th>Information</th><th>Details</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Weekly score</td><td>The total the App calculates from the puzzles you finished that week, the numbers of games counted and submitted, the scoring version, when it last changed, and a copy of your nickname and 4-digit tag. Games that ended in game over and replays of a daily puzzle already recorded are not included</td><td>To show this week's ranking, your rank and the number of players</td></tr>
+<tr><td>Daily puzzle result</td><td>Once, when you first finish today's puzzle: score, time taken, numbers of hints, mistakes and continues, whether mistake checking was off, difficulty, scoring version, time recorded, and a copy of your nickname and 4-digit tag</td><td>To show today's puzzle ranking</td></tr>
+<tr><td>Nickname and tag</td><td>An optional nickname you choose (2 to 12 characters), a 4-digit tag set when you first enter the rankings, when and how many times you changed your nickname, and how many reports it has received</td><td>To show your name in the rankings, tell identical nicknames apart, block nicknames with banned words, limit changes (once an hour) and remove nicknames that many players report</td></tr>
+<tr><td>Reports</td><td>Created when you report another player in the rankings: the anonymous user IDs of the reporting and reported players, the reported nickname and its version at the time, which ranking it was reported from (this week or today's puzzle), and the time of the report. No one can read reports from the App</td><td>To stop one player reporting the same nickname twice, and to count reports</td></tr>
+</tbody>
+</table>
+<p>We also keep the number of players this week and for today's puzzle (a single count that does not identify anyone).</p>
+<p><strong>What other players can see.</strong> The rankings show other players your nickname (or a default name such as "Player 1234" if you have not set one or it was removed after reports), your rank, your weekly score and number of games counted, and your daily puzzle score, time, hints and mistakes. The ranking data sent to other players' apps also contains information that is not shown on screen: your anonymous user ID (a pseudonymous identifier that keeps records apart), your 4-digit tag, the number of reports, and when you changed your nickname. None of it is linked to your name or contact details. Please do not put your real name, phone number, email, address or other personal information in your nickname.</p>
+<p><strong>Taking part.</strong> When you finish a puzzle, the result enters the rankings automatically. A nickname is optional; without one you appear under a default name. The App currently has no switch to opt out of the rankings only. If you do not want to appear, you can delete your nickname and records with <em>Settings &gt; Rankings &gt; Delete my ranking data</em> (<a href="#delete">5.1</a>); puzzles you finish after that are recorded again under a new anonymous ID.</p>
+<p><strong>Nickname rules and reports.</strong> Nicknames must not contain profanity, insults or hate speech, sexual content, impersonation of other people or organizations, advertising, or personal information. Our server's security rules refuse to save nicknames with banned words. Long-press a name in the rankings and choose [Report and hide] to replace it with the default name on your screen right away. The hidden list is stored only on your device; you can undo it in <em>Settings &gt; Rankings &gt; Show hidden players</em>. A nickname reported by several different players (currently 3) is removed and everyone sees the default name. When a new nickname is set, the count starts again from zero. We also review reports and messages and may remove nicknames that break these rules or records that look fraudulent. If you think we got it wrong, email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a>.</p>
+<p><strong>Legal basis.</strong> We process ranking information only as needed to provide the ranking feature you use (in Korea, Article 15(1)(4) of the Personal Information Protection Act). We receive a nickname only if you type one. For the EEA, UK and Switzerland, see section 5.</p>
+
+<h2>3. Sharing and international transfers</h2>
+<p>We do not sell your information. We use the following providers to operate the App, and they process information on our behalf or under their own terms.</p>
+<ul>
+<li><strong>Google (Firebase, AdMob).</strong> This includes the ranking records and nickname in <a href="#ranking">2.1</a>. Data may be transferred to and processed in the United States and other countries where Google operates. See <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a> and <a href="https://policies.google.com/technologies/ads">How Google uses data in advertising</a>.</li>
+<li><strong>Apple and Google (app stores).</strong> Process payments and purchases under their own policies, such as the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+</ul>
+<p>Transfers use HTTPS. For users in the EEA, UK and Switzerland, transfers rely on the providers' safeguards such as standard contractual clauses or adequacy decisions. We disclose information to others only where the law requires it. Ranking nicknames and entries are, however, visible to other players of the App as described in <a href="#ranking">2.1</a>.</p>
+<p>Toss version: see <a href="#toss-sharing">11.3</a> for sharing and transfers in the Toss version.</p>
+
+<h2>4. Retention</h2>
+<ul>
+<li>On-device data is deleted when you uninstall the App.</li>
+<li>Anonymous user ID: kept on our server until you ask us to delete it. "Delete my ranking data" in the App also deletes the anonymous account. Uninstalling the App may leave the anonymous ID on the server; it is not linked to your name or email.</li>
+<li>Ranking weekly scores: deleted 1 year after the week ends.</li>
+<li>Ranking daily puzzle results: deleted 1 year after the puzzle date.</li>
+<li>Nickname, 4-digit tag and report count: kept until you delete them or ask us to. Uninstalling the App does not delete them; see <a href="#delete">5.1</a>.</li>
+<li>Reports: deleted 1 year after they are made. To keep report counts, they remain when you delete your ranking data in the App; we delete them right away if you ask by email (<a href="#delete">5.1</a>).</li>
+<li>Firebase Analytics user-level data: kept for 2 months (the Firebase default) and then deleted. Aggregated reporting data that cannot identify you may be kept longer.</li>
+<li>Puzzle statistics: aggregate counts that cannot identify you are kept to improve the service.</li>
+<li>Advertising data: retained by Google under its own policies.</li>
+<li>We keep data longer only where the law requires it.</li>
+</ul>
+<p>When a retention period ends or you ask us to delete data, we delete it so that it cannot be recovered. We remove ranking records and reports older than 1 year in a monthly clean-up, so actual deletion can take up to about a month longer than the period above.</p>
+<p>Toss version: see <a href="#toss-retention">11.4</a> for retention in the Toss version.</p>
+
+<h2>5. Your rights</h2>
+<p>You can ask us to access, correct, delete or stop processing information about you. Because the App does not receive your name or email, we may need the anonymous user ID or advertising ID to find your data. Email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a>. We reply within 10 business days, and in any case within one month.</p>
+<p>Uninstalling the App removes the data stored on your device, and you can reset or delete your advertising ID as described in section 6. Ranking records and your nickname stay on our server after you uninstall, so delete them as described in <a href="#delete">5.1</a>.</p>
+<p>Toss version: see <a href="#toss-rights">11.5</a> for how Toss version users can make requests.</p>
+<p>If you are in the EEA, UK or Switzerland, you have the rights of access, rectification, erasure, restriction, portability and objection, and the right to complain to your data protection authority. Our legal bases are: in the EEA, UK and Switzerland, <strong>consent</strong> for usage analytics (Firebase Analytics), for storing and accessing information on your device for advertising, and for personalized ads; <strong>legitimate interests</strong> for puzzle statistics (aggregate counts that cannot identify you), running the App and preventing abuse; and contract for processing purchases. For the rankings, the legal basis is <strong>contract</strong> for storing your weekly score and daily puzzle result, showing them and your nickname in the rankings, and <strong>legitimate interests</strong> for blocking banned nicknames, handling reports and preventing fraudulent records. You can object to processing based on legitimate interests. If you live in California or another US state with a privacy law, you have the right to know, delete, and opt out of sale or sharing. We do not sell personal information for money.</p>
+<p>In the rankings, security rules automatically refuse banned nicknames and implausibly fast results, and nicknames with many reports are removed automatically. To ask for an explanation of such an automatic decision or to contest it, email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a> and a person will review it.</p>
+
+<h3 id="delete">5.1 How to delete your ranking data and nickname</h3>
+<p>You can delete the ranking data and nickname of the store version of Dokuday (Studio Ramga) in either of these ways.</p>
+<ol>
+<li><strong>In the App.</strong> Go to <em>Settings &gt; Rankings &gt; Delete my ranking data</em> and confirm. You need an internet connection. The App deletes from our server your nickname and 4-digit tag (with the report count), all your weekly scores and daily puzzle results stored on our server, and your anonymous account (anonymous user ID), and it deletes this week's ranking details on your device (your list of hidden players stays). The App then starts again as a new player with a new anonymous ID.</li>
+<li><strong>By email.</strong> If you have already uninstalled the App, cannot delete in the App, or also want reports deleted, email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a> with "Delete my ranking data". After uninstalling we cannot find the anonymous ID of that device, so tell us the nickname and 4-digit tag you used and roughly when. We will delete the nickname and tag, all weekly scores and daily puzzle results, the reports you made and the reports about you, and the anonymous account we can identify, and tell you when it is done. We reply within 10 business days, and in any case within one month.</li>
+</ol>
+<p>What remains after deleting in the App: reports (those you made and those about you; kept to preserve report counts and deleted 1 year after they were made; email us to delete them sooner; no one can read them from the App, and other players cannot see who reported), the nickname and records of an earlier anonymous ID, if reinstalling the App gave you a new one (the new ID cannot delete them; weekly scores and daily puzzle results are deleted after the periods in section 4, but the nickname stays, so email us), aggregate puzzle statistics that cannot identify you, and usage analytics data (deleted after 2 months, see section 4).</p>
+
+<h2>6. Consent and opt-out (ads and analytics)</h2>
+<p>The UMP consent form, App Tracking Transparency request, Premium and Firebase Analytics described in this section apply to the store version. The Toss version follows <a href="#toss-rights">11.5</a>.</p>
+<ul>
+<li><strong>EEA/UK/Switzerland (UMP consent form).</strong> On first launch, Google's User Messaging Platform asks for your consent for advertising and for storing and accessing information on your device. Where the consent form applies, you can change your choice any time with the "Privacy settings" button in Settings. If you decline, you may only see non-personalized ads.</li>
+<li><strong>iOS (App Tracking Transparency).</strong> Before tracking across other companies' apps and websites, the App asks for your permission. You can choose "Ask App Not to Track" or change it in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>. The App works the same, and ads are not personalized.</li>
+<li><strong>Android advertising ID.</strong> In <em>Settings &gt; Google &gt; Ads</em> you can delete your advertising ID or opt out of ad personalization.</li>
+<li><strong>iOS ad personalization.</strong> In <em>Settings &gt; Privacy &amp; Security &gt; Apple Advertising</em> you can turn off personalized ads.</li>
+<li><strong>Remove ads.</strong> Buying Premium removes ads, and the ad SDK is not started.</li>
+<li><strong>Analytics (Firebase Analytics).</strong> In the EEA, UK and Switzerland, usage analytics are collected only if you consent to "storing and accessing information on your device" in the form above. If you withdraw consent with the "Privacy settings" button in Settings, the App stops sending analytics from then on, and analytics data already collected expires after 2 months. On devices that skip the consent form because Premium is purchased, the App follows your earlier choice, and if there is no earlier choice it collects no analytics. Before your choice is known, no analytics data is sent. Elsewhere, the App has no in-app switch for analytics. To stop collection, uninstall the App; analytics data already collected expires after 2 months. You can also email ramgadevv@gmail.com with a request and, if you can, your anonymous user ID or advertising ID, and we will delete the data we can identify.</li>
+</ul>
+
+<h2>7. Security</h2>
+<p>Traffic between the App and our servers is encrypted with HTTPS (TLS). Firestore security rules restrict statistics writes to allowed ranges. Only you can write and delete your ranking records, and security rules refuse scores above the limits, records for a week other than the current one, implausibly fast daily puzzle results and nicknames with banned words. Reports cannot be read from the App. We do not collect direct identifiers such as names or emails, which limits the impact of any incident.</p>
+
+<h2>8. Children</h2>
+<p>The App is not directed to children under 13 (or under 14 in Korea, or under 16 where local law sets that age), and we do not knowingly collect their information. If you believe a child's information was processed, email ramgadevv@gmail.com and we will delete it. The App's store target audience is set to 18 and over, and ad requests are not treated as child-directed.</p>
+<p>Toss version: Apps in Toss mini-apps are available only to Toss users aged 19 and over.</p>
+
+<h2>9. Contact</h2>
+<p>Garam Kim, Studio Ramga · <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
+
+<h2>10. Changes</h2>
+<p>If we change this policy we will post the new version here with a new effective date. For material changes in what we collect or why, we will also tell you in advance, for example in an app update note.</p>
+<p>Changes on 2026-12-06: added the rankings in store version 1.0.2 (weekly score, daily puzzle result, nickname, public rankings, reports and how to delete) to sections 1, 2 (2.1), 3, 4, 5 (5.1), 7 and 11.1.</p>
+<p>Previous versions: <a href="en-20261201.html">effective 2026-12-01</a> · <a href="en-20261129.html">effective 2026-11-29</a></p>
+
+<h2 id="toss">11. Toss mini-app version (Apps in Toss)</h2>
+<p>The App also runs as a mini-app inside the Toss app, under the name 일일스도쿠 (the "Toss version"), on the Apps in Toss platform operated by Viva Republica Inc. ("Toss"). For the Toss version, this section takes precedence over sections 2 to 8. Anything this section does not cover follows sections 1 to 10.</p>
+
+<h3>11.1 What the Toss version does not use</h3>
+<ul>
+<li>Firebase (Anonymous Authentication, Cloud Firestore puzzle statistics, Firebase Analytics, Remote Config). The anonymous user ID, puzzle statistics, app usage analytics and app configuration rows in section 2 do not apply, and the result screen shows only your own record.</li>
+<li>Our Google AdMob account and ad SDK. The App does not show its own ad consent form (UMP) or tracking request (ATT), and the only ads are the Toss ads in 11.2.</li>
+<li>In-app purchases (Premium). The purchase row in section 2 does not apply.</li>
+<li>Toss Login. We do not receive your name, phone number, date of birth or other Toss account information.</li>
+<li>The rankings (weekly score, daily puzzle result, nickname and reports in <a href="#ranking">2.1</a>). The only ranking in the Toss version is the Toss game leaderboard in 11.2.</li>
+</ul>
+
+<h3 id="toss-data">11.2 What we process and why</h3>
+<table>
+<thead><tr><th>Information</th><th>Details</th><th>Purpose</th><th>Recipient</th></tr></thead>
+<tbody>
+<tr><td>Toss user key</td><td>A random string that Toss issues separately for each mini-app. It contains no name, phone number or Toss account information. Toss issues the same value to the same user even after reinstalling or changing devices, and a new one if you leave Toss and sign up again. We keep it only in the Toss storage on your device and do not send it to our servers</td><td>To keep your records linked to you and to tell event logs apart</td><td>Toss (issues it and adds it to event logs automatically)</td></tr>
+<tr><td>Event logs</td><td>Events such as puzzle start, complete, fail, abandon, mistakes, hint use, continues, ad views, daily puzzle start and complete, and the first-run choice, with game values (puzzle ID, difficulty, elapsed time, progress, counts of mistakes, hints and continues, the solving technique used, whether it was a new best, the daily puzzle date, and mode and setting values). We send nothing that identifies you, such as a name or contact details. Toss adds the user key to these logs automatically and also records screen views</td><td>To improve quality and difficulty, and to find errors and drop-off points</td><td>Toss (Apps in Toss analytics); we view them in the Toss console</td></tr>
+<tr><td>Usage statistics from Toss</td><td>Aggregate statistics such as visitor counts, OS and Toss app version, gender and age-group distribution, traffic sources and return rates. Toss computes them from its own data and shows us only totals</td><td>To monitor the service</td><td>Toss</td></tr>
+<tr><td>Leaderboard score</td><td>The number of puzzles you have finished (a single number). The name and profile shown on the leaderboard come from your Toss game profile, and other Toss users may see them with your rank</td><td>To show the Toss game leaderboard</td><td>Toss (game leaderboard)</td></tr>
+<tr><td>Advertising data</td><td>When you choose to watch an ad for a hint or a continue, the Toss app requests the ad. Your device's advertising identifier, IP address, device information and ad impressions, views and clicks are processed by Toss and the ad network Toss works with (Google AdMob). We receive only whether the ad finished (to give the reward) and aggregate performance</td><td>To show ads, give rewards, measure ad performance and prevent fraud</td><td>Toss (Toss in-app ads); Google (through Toss)</td></tr>
+<tr><td>Sharing (only when you tap it)</td><td>When you tap Share on the result screen, Toss creates a share link, and a message with the puzzle name and your time goes to the people you choose</td><td>To share your result</td><td>Toss</td></tr>
+<tr><td>Stored only on your device</td><td>Game in progress, records, settings, completed daily puzzles, the number of puzzles finished and the Toss user key, saved in the Toss app's storage on your device</td><td>To resume games and keep settings and records</td><td>Your device (not sent to us)</td></tr>
+</tbody>
+</table>
+
+<h3 id="toss-sharing">11.3 Sharing and international transfers</h3>
+<p>We do not sell information about Toss version users. The Toss version runs on the following providers' services, and they process information:</p>
+<ul>
+<li><strong>Viva Republica Inc. (Toss), Republic of Korea.</strong> The Apps in Toss platform: user key, event logs and analytics, storage, game leaderboard, in-app ads and sharing. The information in 11.2 passes through the Toss app while you use the App and is kept under the <a href="https://toss.im/privacy-policy">Toss Privacy Policy</a> (in Korean).</li>
+<li><strong>Google LLC, United States and other countries where Google operates.</strong> The ad network connected to Toss in-app ads (AdMob). Your advertising identifier, IP address, device information and ad interactions are sent over HTTPS when the Toss app requests an ad. See <a href="https://policies.google.com/technologies/ads">How Google uses data in advertising</a>.</li>
+</ul>
+
+<h3 id="toss-retention">11.4 Retention and deletion</h3>
+<ul>
+<li>On-device data is deleted when you uninstall the Toss app. Closing the mini-app does not delete it.</li>
+<li>Event logs, usage statistics and leaderboard records are kept by Toss under its own policy.</li>
+<li>We do not store information about Toss version users on our own servers. If we stop running the Toss version, we promptly destroy identifiers we received from Toss, such as the user key.</li>
+</ul>
+
+<h3 id="toss-rights">11.5 Your rights and choices</h3>
+<ul>
+<li><strong>Access, correction, deletion and restriction.</strong> Email <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a>. The Toss version does not receive your name or contact details, so for information that Toss holds we pass your request on to Toss. You can also contact Toss customer support directly. We reply within 10 business days, and in any case within one month.</li>
+<li><strong>Ads.</strong> In the Toss version an ad plays only when you choose to watch one for a hint or a continue. If you don't, you can keep playing without ads.</li>
+<li><strong>Personalized ads.</strong> On iOS, turn off tracking for the Toss app in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>. On Android, delete your advertising ID or opt out of ad personalization in <em>Settings &gt; Google &gt; Ads</em>.</li>
+<li><strong>Deleting data on your device.</strong> Uninstalling the Toss app deletes the game records stored on your device.</li>
+</ul>
+
+<h3>11.6 Age</h3>
+<p>Apps in Toss mini-apps are available only to Toss users aged 19 and over.</p>
+
+<p class="meta">Effective 2026-12-06 · <a href="ko.html">한국어 버전</a></p>
+</main>
+</body>
+</html>

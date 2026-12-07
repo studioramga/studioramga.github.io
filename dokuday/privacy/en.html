@@ -28,7 +28,7 @@ nav{font-size:.9rem;margin-bottom:12px}
 <nav><a href="../../">Home</a> · <a href="ko.html">한국어</a> · English</nav>
 
 <h1>Dokuday Privacy Policy</h1>
-<p class="meta">Effective date: 2026-12-06 · Controller: Studio Ramga · Contact: <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
+<p class="meta">Effective date: 2026-12-08 · Controller: Studio Ramga · Contact: <a href="mailto:ramgadevv@gmail.com">ramgadevv@gmail.com</a></p>
 
 <p>Studio Ramga ("we", "us") provides the sudoku app Dokuday (the "App"). This policy explains what information the App processes, why, who receives it, and what choices you have.</p>
 <p>This policy covers both the App downloaded from the App Store and Google Play (the "store version") and the mini-app that runs inside the Toss app (the "Toss version"). Sections 1 to 8 describe the store version. Where the Toss version differs, see <a href="#toss">section 11</a>. Sections 9 and 10 apply to both.</p>
@@ -54,7 +54,7 @@ nav{font-size:.9rem;margin-bottom:12px}
 <tr><td>Ranking records and nickname</td><td>Weekly score, daily puzzle result, nickname and 4-digit tag, and reports. Stored with your anonymous user ID; ranking entries are visible to other players. Details in <a href="#ranking">2.1</a></td><td>To show this week's ranking and today's puzzle ranking, and to handle inappropriate nicknames</td><td>Google (Cloud Firestore)</td></tr>
 <tr><td>App usage analytics</td><td>Events such as puzzle start, complete, fail, abandon, mistakes, hint use, continues, whether an ad was shown, purchases, with puzzle ID, difficulty, elapsed time and premium status. Collected automatically: app instance ID, app version, device model, OS version, language, approximate country/region (from IP), session data</td><td>To improve quality and difficulty, and to find errors and drop-off points</td><td>Google (Firebase Analytics)</td></tr>
 <tr><td>Advertising data (free users)</td><td>Advertising ID (IDFA on iOS, Android advertising ID), IP address, device information, ad interactions such as impressions and clicks, approximate location (from IP), diagnostics</td><td>To show ads, measure ad performance, prevent fraud and, where you consent, personalize ads</td><td>Google (AdMob / Google Mobile Ads)</td></tr>
-<tr><td>Purchase information</td><td>Whether Premium is purchased and the store receipt. We never receive your payment method, card number or name; Apple or Google handles payment</td><td>To verify and restore purchases and remove ads</td><td>Apple App Store / Google Play (via Unity IAP)</td></tr>
+<tr><td>Purchase information</td><td>Whether Premium is purchased and the store receipt. We never receive your payment method, card number or name; Apple or Google handles payment</td><td>To verify and restore purchases and remove ads</td><td>Apple App Store / Google Play. Unity versions use Unity IAP. Capacitor version 1.0.3 uses <code>capacitor-plugin-cdv-purchase</code>.</td></tr>
 <tr><td>App configuration</td><td>The App downloads settings such as ad frequency and hint counts from our server, using the Firebase installation ID</td><td>To adjust app behavior</td><td>Google (Firebase Remote Config)</td></tr>
 <tr><td>Stored only on your device</td><td>Game in progress, records, settings, cached purchase state, ad-frequency history, this week's per-game ranking details (difficulty, time, numbers of hints, mistakes and continues, whether mistake checking was off), the list of players you have hidden</td><td>To resume games and keep settings, to recalculate this week's score if the scoring values change, and to keep hidden players hidden</td><td>Your device (not sent to us)</td></tr>
 </tbody>
@@ -142,7 +142,8 @@ nav{font-size:.9rem;margin-bottom:12px}
 <h2>10. Changes</h2>
 <p>If we change this policy we will post the new version here with a new effective date. For material changes in what we collect or why, we will also tell you in advance, for example in an app update note.</p>
 <p>Changes on 2026-12-06: added the rankings in store version 1.0.2 (weekly score, daily puzzle result, nickname, public rankings, reports and how to delete) to sections 1, 2 (2.1), 3, 4, 5 (5.1), 7 and 11.1.</p>
-<p>Previous versions: <a href="en-20261201.html">effective 2026-12-01</a> · <a href="en-20261129.html">effective 2026-11-29</a></p>
+<p>Changes on 2026-12-08: added the purchase integration used by store version 1.0.3 to section 2.1.</p>
+<p>Previous versions: <a href="en-20261206.html">effective 2026-12-06</a> · <a href="en-20261201.html">effective 2026-12-01</a> · <a href="en-20261129.html">effective 2026-11-29</a></p>
 
 <h2 id="toss">11. Toss mini-app version (Apps in Toss)</h2>
 <p>The App also runs as a mini-app inside the Toss app, under the name 일일스도쿠 (the "Toss version"), on the Apps in Toss platform operated by Viva Republica Inc. ("Toss"). For the Toss version, this section takes precedence over sections 2 to 8. Anything this section does not cover follows sections 1 to 10.</p>
@@ -195,7 +196,7 @@ nav{font-size:.9rem;margin-bottom:12px}
 <h3>11.6 Age</h3>
 <p>Apps in Toss mini-apps are available only to Toss users aged 19 and over.</p>
 
-<p class="meta">Effective 2026-12-06 · <a href="ko.html">한국어 버전</a></p>
+<p class="meta">Effective 2026-12-08 · <a href="ko.html">한국어 버전</a></p>
 </main>
 </body>
 </html>
