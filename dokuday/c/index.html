@@ -42,6 +42,10 @@ footer a{color:inherit}
 <p class="note" id="message"></p>
 <a class="button primary" id="open" hidden>앱에서 풀기</a>
 <p class="note" id="open-note" hidden></p>
+<div id="update" hidden>
+  <p class="note" id="update-note"></p>
+  <a class="button secondary" id="update-store" href="https://apps.apple.com/app/id6840559891"></a>
+</div>
 <div class="stores">
   <p class="note" id="stores-note">앱이 없다면 먼저 받아 주세요.</p>
   <a class="button secondary" id="appstore" href="https://apps.apple.com/app/id6840559891">App Store에서 받기</a>
@@ -57,12 +61,14 @@ footer a{color:inherit}
     difficulty: ['쉬움', '보통', '어려움', '전문가', '마스터'], labels: ['난이도', '시간', '실수', '힌트'],
     message: '같은 퍼즐을 풀고 기록을 비교해 보세요.', open: '앱에서 풀기', desktop: '휴대폰에서 이 링크를 열어 주세요.',
     cut: '링크가 잘렸습니다. 받은 링크 전체를 다시 열어 주세요.', none: '친구가 보낸 도전장 링크로 열어 주세요.',
+    update: '앱이 열리지 않았다면 App Store에서 일일스도쿠를 최신 버전으로 업데이트해 주세요.', updateButton: 'App Store에서 업데이트',
     stores: '앱이 없다면 먼저 받아 주세요.', appstore: 'App Store에서 받기', play: 'Google Play에서 받기', privacy: '개인정보처리방침'
   } : {
     app: 'Dokuday', page: 'Dokuday challenge', title: "{0}'s challenge", anonymous: "A friend's challenge",
     difficulty: ['Easy', 'Medium', 'Hard', 'Expert', 'Master'], labels: ['Difficulty', 'Time', 'Mistakes', 'Hints'],
     message: 'Solve the same puzzle and compare your records.', open: 'Solve in the app', desktop: 'Open this link on your phone.',
     cut: 'This link looks cut off. Open the full link again.', none: 'Open the challenge link a friend sent you.',
+    update: "If the app didn't open, update Dokuday to the latest version on the App Store.", updateButton: 'Update on the App Store',
     stores: "Don't have the app yet? Get it first.", appstore: 'Get it on the App Store', play: 'Get it on Google Play', privacy: 'Privacy policy'
   };
   var play = 'https://play.google.com/store/apps/details?id=com.ramga.dailysudoku';
@@ -142,6 +148,13 @@ footer a{color:inherit}
   } else if (ios) {
     open.href = 'dokuday://challenge?p=' + payload;
     open.hidden = false;
+    // An app version without challenges leaves Safari here (Android's intent falls back to Play on its own).
+    $('update-note').textContent = copy.update;
+    $('update-store').textContent = copy.updateButton;
+    open.addEventListener('click', function () {
+      var timer = setTimeout(function () { if (!document.hidden) $('update').hidden = false; }, 2000);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); });
+    });
   } else {
     $('open-note').textContent = copy.desktop;
     $('open-note').hidden = false;
