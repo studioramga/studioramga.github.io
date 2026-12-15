@@ -84,26 +84,90 @@ footer a{color:inherit}
     var value = parseInt(text, 36);
     return value >= min && value <= max ? value : null;
   }
-  function name(text) {
+  function fromBase64Url(text) {
     if (!/^[A-Za-z0-9_-]*$/.test(text)) return null;
     try {
       var binary = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
       var bytes = new Uint8Array(binary.length);
       for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      var decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      return bytes;
+    } catch (error) { return null; }
+  }
+  function toBase64Url(bytes) {
+    var binary = '';
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeName(bytes, preserveBom) {
+    if (!bytes) return null;
+    try {
+      var decoded = new TextDecoder('utf-8', { fatal: true, ignoreBOM: preserveBom }).decode(bytes);
       return Array.from(decoded).length <= 17 && !/[\u0000-\u001f\u007f]/.test(decoded) ? decoded : null;
     } catch (error) { return null; }
   }
-  // Same format as the app (web/src/game/challenge.ts): ten fields and a checksum, joined by dots.
-  function decode(payload) {
+  function decodeLegacy(payload) {
     var fields = payload.split('.');
     if (fields.length !== 11 || fields[0] !== '1') return null;
     if (checksum(fields.slice(0, 10).join('.')) !== fields[10]) return null;
     if (!/^[0-9a-f]{16}$/.test(fields[1]) || !/^[0-9a-f]{16}$/.test(fields[2]) || !/^[0-4]$/.test(fields[3]) || !/^[01]$/.test(fields[8])) return null;
     var record = { difficulty: Number(fields[3]), elapsed: count(fields[4], 1, 604800), mistakes: count(fields[5], 0, 999),
-      hints: count(fields[6], 0, 999), sender: name(fields[9]) };
-    if (record.elapsed === null || record.mistakes === null || record.hints === null || record.sender === null) return null;
+      hints: count(fields[6], 0, 999), sender: decodeName(fromBase64Url(fields[9]), false), legacyPayload: payload };
+    if (record.elapsed === null || record.mistakes === null || record.hints === null ||
+        count(fields[7], 0, 999) === null || record.sender === null) return null;
     return record;
+  }
+  function readCount(bytes, cursor, min, max) {
+    var value = 0;
+    for (var shift = 0; shift < 21 && cursor.offset < bytes.length; shift += 7) {
+      var byte = bytes[cursor.offset++];
+      value |= (byte & 0x7f) << shift;
+      if (byte < 0x80) {
+        if (shift > 0 && byte === 0) return null;
+        return value >= min && value <= max ? value : null;
+      }
+    }
+    return null;
+  }
+  // Keep the two formats in sync with web/src/game/challenge.ts.
+  function decodeBinary(payload) {
+    var recordOffset = 17;
+    var checksumSize = 3;
+    var minSize = recordOffset + 4 + checksumSize;
+    var maxSize = recordOffset + 3 + 2 * 3 + 17 * 4 + checksumSize;
+    if (payload.length < minSize * 4 / 3 || payload.length > Math.ceil(maxSize * 4 / 3)) return null;
+    var bytes = fromBase64Url(payload);
+    if (!bytes || bytes.length < minSize || bytes.length > maxSize || toBase64Url(bytes) !== payload) return null;
+    var body = bytes.subarray(0, bytes.length - checksumSize);
+    var hash = 0x811c9dc5;
+    for (var i = 0; i < body.length; i++) hash = Math.imul(hash ^ body[i], 0x01000193);
+    var expected = (bytes[body.length] << 16) | (bytes[body.length + 1] << 8) | bytes[body.length + 2];
+    if ((hash & 0xffffff) !== expected) return null;
+    var header = body[0];
+    var difficulty = (header & 0x0f) >> 1;
+    if ((header & 0xf0) !== 0x20 || difficulty > 4) return null;
+
+    var identifiers = '';
+    for (var j = 1; j < recordOffset; j++) identifiers += ('0' + body[j].toString(16)).slice(-2);
+    var cursor = { offset: recordOffset };
+    var elapsed = readCount(body, cursor, 1, 604800);
+    var mistakes = readCount(body, cursor, 0, 999);
+    var hints = readCount(body, cursor, 0, 999);
+    var continues = readCount(body, cursor, 0, 999);
+    if (elapsed === null || mistakes === null || hints === null || continues === null) return null;
+    var nameBytes = body.subarray(cursor.offset);
+    var sender = decodeName(nameBytes, true);
+    if (sender === null) return null;
+
+    // The original app's UTF-8 decoder removes the first BOM. Preserve it if it belongs to the name.
+    var legacyName = sender.charCodeAt(0) === 0xfeff ? new TextEncoder().encode('\ufeff' + sender) : nameBytes;
+    var legacyBody = ['1', identifiers.slice(0, 16), identifiers.slice(16), difficulty,
+      elapsed.toString(36), mistakes.toString(36), hints.toString(36), continues.toString(36),
+      header & 1, toBase64Url(legacyName)].join('.');
+    return { difficulty: difficulty, elapsed: elapsed, mistakes: mistakes, hints: hints,
+      sender: sender, legacyPayload: legacyBody + '.' + checksum(legacyBody) };
+  }
+  function decode(payload) {
+    return payload.indexOf('.') === -1 ? decodeBinary(payload) : decodeLegacy(payload);
   }
   function time(seconds) {
     var two = function (value) { return (value < 10 ? '0' : '') + value; };
@@ -124,10 +188,10 @@ footer a{color:inherit}
   var match = /[?&]p=([^&#\s]*)/.exec(location.search);
   var raw = '';
   try { raw = match ? decodeURIComponent(match[1]) : ''; } catch (error) { raw = match[1]; }
-  var trimmed = raw.replace(/[).,!?'"\]>]+$/, '');
-  var payload = decode(trimmed) ? trimmed : raw;
-  var record = payload ? decode(payload) : null;
-  if (!record) { $('message').textContent = payload ? copy.cut : copy.none; return; }
+  var trimmed = raw.replace(/[).,!?'"\]>）。、，！？；：】〉》」』’”]+$/, '');
+  var record = decode(trimmed);
+  if (!record) { $('message').textContent = raw ? copy.cut : copy.none; return; }
+  var payload = record.legacyPayload;
 
   $('title').textContent = record.sender ? copy.title.replace('{0}', record.sender) : copy.anonymous;
   $('difficulty').textContent = copy.difficulty[record.difficulty];
